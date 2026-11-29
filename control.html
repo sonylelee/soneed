@@ -1,0 +1,184 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SONEED Control Tower</title>
+<style>
+:root{
+  --bg0:#07060a; --bg1:#0c0a0f;
+  --panel:#141019; --panel2:#181320;
+  --line:#2a2333; --line-soft:#1e1927;
+  --ink:#f3eee6; --mut:#9b9199; --mut2:#6f6670;
+  --gold:#c9a26a; --gold-hi:#e8c88f; --gold-dim:#8a7046;
+  --pink:#e0527a;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg0);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(201,162,106,.14) 0%, rgba(201,162,106,.04) 35%, transparent 65%),
+    linear-gradient(180deg,var(--bg0),var(--bg1) 40%,var(--bg0));
+  min-height:100vh;
+  padding:0 0 64px;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{padding:54px 20px 30px;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;font-weight:700}
+h1{font-family:Georgia,'Nanum Myeongjo','Apple SD Gothic Neo',serif;font-size:clamp(30px,6vw,44px);font-weight:400;margin:10px 0 8px;letter-spacing:.02em;
+  background:linear-gradient(180deg,#f6ecd9,var(--gold-dim));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:13.5px;max-width:460px;margin:0 auto}
+.rule{width:220px;height:1px;margin:22px auto 0;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+
+/* section */
+section{margin-top:40px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:0 2px 14px;padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
+.sec-head .n{font-size:11px;color:var(--gold-dim);font-weight:800;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.sec-head h2{font-size:14.5px;font-weight:800;margin:0;color:var(--ink)}
+.sec-head .cnt{margin-left:auto;font-size:11px;color:var(--mut2)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+
+a.card{
+  display:flex;flex-direction:column;gap:8px;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 16px 14px;text-decoration:none;color:inherit;
+  position:relative;overflow:hidden;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+a.card::before{content:"";position:absolute;inset:0;background:radial-gradient(120px 80px at 14% 0%,rgba(201,162,106,.10),transparent 70%);opacity:0;transition:opacity .2s}
+a.card:hover{border-color:var(--gold-dim);transform:translateY(-2px);box-shadow:0 10px 28px -14px rgba(0,0,0,.6)}
+a.card:hover::before{opacity:1}
+.card .top{display:flex;align-items:flex-start;gap:10px}
+.ic{font-size:19px;line-height:1;flex:0 0 auto;filter:saturate(.9)}
+.card .ttl{font-size:14.5px;font-weight:800;color:var(--ink)}
+.card .desc{font-size:12px;color:var(--mut);line-height:1.5;flex:1}
+.card .dom{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--mut2);font-variant-numeric:tabular-nums;padding-top:8px;border-top:1px solid var(--line-soft)}
+.card .dom .go{margin-left:auto;color:var(--gold);font-weight:800;opacity:.85}
+.tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:rgba(201,162,106,.14);color:var(--gold-hi);border:1px solid rgba(201,162,106,.28)}
+.tag.live{background:rgba(224,82,122,.12);color:#f0a8bc;border-color:rgba(224,82,122,.28)}
+
+footer{margin-top:52px;text-align:center;color:var(--mut2);font-size:11px;line-height:1.8}
+footer b{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SONEED · Internal</div>
+    <h1>Control Tower</h1>
+    <div class="sub">소니드가 운영하는 모든 웹·데이터베이스·리포지토리를 한 곳에서.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="n">01</span><h2>매일 쓰는 관리 앱</h2><span class="cnt">4</span></div>
+    <div class="grid">
+      <a class="card" href="https://sonylelee.github.io/soneed/index.html" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🧭</span><div class="ttl">얼굴윤곽 3D 분석</div></div>
+        <div class="desc">전체 차트·AI 분석·고객리포트·3D 시뮬레이션. 관리사 로그인 필요.</div>
+        <div class="dom">soneed/index.html <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://sonylelee.github.io/soneed/spadeblanc.html" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🤍</span><div class="ttl">스파드블랑 관리</div></div>
+        <div class="desc">커스텀스파 고객 기록. 가장 자주 쓰는 운영 앱.</div>
+        <div class="dom">soneed/spadeblanc.html <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://sonylelee.github.io/soneed/soneed_body2.html" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">💪</span><div class="ttl">바디 · 키머슬 분석</div></div>
+        <div class="desc">체형·근육 분석 두 번째 버전.</div>
+        <div class="dom">soneed/soneed_body2.html <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://sonylelee.github.io/soneed/soneed_body.html" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🧍</span><div class="ttl">바디 · 오리지널</div></div>
+        <div class="desc">체형 분석 상세 버전(원본).</div>
+        <div class="dom">soneed/soneed_body.html <span class="go">열기 →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="n">02</span><h2>고객용 웹</h2><span class="cnt">3</span></div>
+    <div class="grid">
+      <a class="card" href="https://sonylelee.github.io/soneed/selfcapture.html" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">📸</span><div class="ttl">첫관리 상담 · 얼굴형 분석</div></div>
+        <div class="desc">정면·옆모습 촬영, 3D·대칭·마법의 거울. 앱 안 "첫관리 상담" 탭이 이 페이지.</div>
+        <div class="dom">soneed/selfcapture.html <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://sonylelee.github.io/soneed/self.html" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🪞</span><div class="ttl">무료 체험 (유입용)</div></div>
+        <div class="desc">얼굴상·비대칭 체험 + 예약 유도. AI 없이 측정만.</div>
+        <div class="dom">soneed/self.html <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://sonylelee.github.io/minish/expo/index.html" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🎪</span><div class="ttl">박람회 부스</div></div>
+        <div class="desc">설문→동의→촬영→3D 통합. 터치모니터용.</div>
+        <div class="dom">minish/expo <span class="go">열기 →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="n">03</span><h2>브랜드 · 교육 · 홈페이지</h2><span class="cnt">5</span></div>
+    <div class="grid">
+      <a class="card" href="http://soneed1.dothome.co.kr" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🏠</span><div class="ttl">소니드 홈페이지</div></div>
+        <div class="desc">페이스리세팅 소개·회원후기(닷홈).</div>
+        <div class="dom">soneed1.dothome.co.kr <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://sonylelee.github.io/spadeblanc/" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🏛️</span><div class="ttl">스파드블랑 홈페이지</div></div>
+        <div class="desc">삼성점 소개 페이지 (고객관리 앱과 별개).</div>
+        <div class="dom">sonylelee.github.io/spadeblanc <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://sonylelee.github.io/soneed/academy.html" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🎓</span><div class="ttl">SONEED 아카데미</div></div>
+        <div class="desc">교육후기·L1/L2/L3 커리큘럼 소개.</div>
+        <div class="dom">soneed/academy.html <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://sonylelee.github.io/soneed/investor.html" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">📈</span><div class="ttl">투자·동업 소개</div></div>
+        <div class="desc">투자자용 1페이지 요약.</div>
+        <div class="dom">soneed/investor.html <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://sonylelee.github.io/soneed/bible.html" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">📖</span><div class="ttl">Beauty OS Bible</div></div>
+        <div class="desc">SONEED 표준 문서 (전체판은 비공개 유지).</div>
+        <div class="dom">soneed/bible.html <span class="go">열기 →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="n">04</span><h2>운영 · 배포 · 데이터베이스</h2><span class="cnt">4</span></div>
+    <div class="grid">
+      <a class="card" href="https://github.com/sonylelee/soneed" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🗂️</span><div class="ttl">GitHub · soneed</div></div>
+        <div class="desc">얼굴앱·상담웹·바디·스파드블랑 전부 여기서 업로드.</div>
+        <div class="dom">github.com/sonylelee/soneed <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://github.com/sonylelee/minish" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🗂️</span><div class="ttl">GitHub · minish</div></div>
+        <div class="desc">박람회 부스 전용 리포지토리.</div>
+        <div class="dom">github.com/sonylelee/minish <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://supabase.com/dashboard/project/xzclowgorxhcbsfrrbop" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🗄️</span><div class="ttl">Supabase · soneed</div></div>
+        <div class="desc">얼굴앱·바디·바디2 공용 DB (xzclow…).</div>
+        <div class="dom">supabase.com/dashboard <span class="go">열기 →</span></div>
+      </a>
+      <a class="card" href="https://supabase.com/dashboard/project/qvgfnpambbbrgvbowswz" target="_blank" rel="noopener">
+        <div class="top"><span class="ic">🗄️</span><div class="ttl">Supabase · spadeblanc</div></div>
+        <div class="desc">스파드블랑 전용 DB (qvgfn…, Tokyo).</div>
+        <div class="dom">supabase.com/dashboard <span class="go">열기 →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    링크가 끊겼거나 추가할 웹이 있으면 알려주시면 바로 반영할게요.<br>
+    <b>이 파일(control.html)을 soneed 깃헙에 올리면</b> 어느 폰·컴퓨터에서든 같은 화면으로 볼 수 있어요.
+  </footer>
+</div>
+</body></html>
