@@ -108,44 +108,44 @@ h2.sec,.logo{letter-spacing:-.02em}
       <input id="gatePw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Mật khẩu" onkeydown="if(event.key==='Enter')doLogin()" style="width:100%;padding:11px 42px 11px 13px;border:1px solid #dfe2ea;border-radius:6px;font-size:15px;box-sizing:border-box">
       <button type="button" onclick="var p=document.getElementById('gatePw');var sh=p.type==='password';p.type=sh?'text':'password';this.textContent=sh?'Ẩn':'Hiện'" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:12.5px;font-weight:700;color:#8C7E6F;padding:4px 6px">Hiện</button>
     </div>
-    <button onclick="doLogin()" style="width:100%;padding:12px;border:0;border-radius:6px;background:#C81D74;color:#fff;font-weight:800;font-size:15px;cursor:pointer">Đăng nhập</button>
+    <button onclick="doLogin()" style="width:100%;padding:12px;border:0;border-radius:6px;background:#C81D74;color:#fff;font-weight:800;font-size:15px;cursor:pointer" title="로그인">Đăng nhập</button>
     <div id="gateMsg" style="font-size:12.5px;color:#c02;margin-top:10px;min-height:16px"></div>
   </div>
 </div>
 <header style="position:relative">
   <div class="logo">SONEED Body VN</div>
   <div class="sub">Phân tích cơ ngắn (Key Muscle) · v2.1 · Bản nháp trước khi sờ nắn</div>
-  <button id="logoutBtn" onclick="authLogout()" style="position:absolute;top:14px;right:16px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer">Đăng xuất</button>
+  <button id="logoutBtn" onclick="authLogout()" style="position:absolute;top:14px;right:16px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer" title="로그아웃">Đăng xuất</button>
 </header>
 <div class="wrap">
-  <div class="topnav"><button id="navAnalyze" class="on" onclick="showView('analyze')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Phân tích</button><button id="navRecords" onclick="showView('records')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Hồ sơ khách</button></div>
+  <div class="topnav"><button id="navAnalyze" class="on" onclick="showView('analyze')" title="분석"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Phân tích</button><button id="navRecords" onclick="showView('records')" title="고객 기록"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Hồ sơ khách</button></div>
   <div id="view-analyze">
 
   <div style="display:flex;gap:8px;margin-bottom:12px">
-    <button class="btn ghost" style="flex:1" onclick="newClient()">＋ Tạo mới</button>
-    <button class="btn primary" style="flex:1.4" onclick="showClientGuide()">Xem hướng dẫn chăm sóc</button>
+    <button class="btn ghost" style="flex:1" onclick="newClient()" title="＋ 새로 작성">＋ Tạo mới</button>
+    <button class="btn primary" style="flex:1.4" onclick="showClientGuide()" title="고객 케어 가이드 보기">Xem hướng dẫn chăm sóc</button>
   </div>
 
   <div class="card" style="padding:12px 14px">
-    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin-bottom:5px">Họ tên khách hàng</label>
+    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin-bottom:5px" title="고객 성함">Họ tên khách hàng</label>
     <input id="recName" placeholder="Nhập tên khách hàng" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px">
-    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px">Số điện thoại</label>
+    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px" title="연락처">Số điện thoại</label>
     <input id="recPhone" placeholder="Số điện thoại (tùy chọn)" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px">
-    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px">Ngày đến</label>
+    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px" title="방문일자">Ngày đến</label>
     <input id="recDate" type="date" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px">
     <div style="display:flex;gap:8px">
-      <div style="flex:1"><label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px">Giới tính</label><select id="recGender" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px"><option value="">-</option><option>Nữ</option><option>Nam</option></select></div>
-      <div style="flex:1"><label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px">Tuổi</label><input id="recAge" type="number" inputmode="numeric" placeholder="Tuổi" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px"></div>
+      <div style="flex:1"><label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px" title="성별">Giới tính</label><select id="recGender" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px"><option value="">-</option><option>Nữ</option><option>Nam</option></select></div>
+      <div style="flex:1"><label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px" title="나이">Tuổi</label><input id="recAge" type="number" inputmode="numeric" placeholder="Tuổi" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px"></div>
     </div>
-    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px">Kênh đến</label>
+    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px" title="방문 경로">Kênh đến</label>
     <input id="recRoute" placeholder="VD: giới thiệu / Instagram / đặt lịch online" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px">
-    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px">Gói dịch vụ</label>
+    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px" title="가입 프로그램">Gói dịch vụ</label>
     <select id="recProgram" onchange="onProgramPick()" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px"><option value="">- Chọn gói dịch vụ -</option><optgroup label="Body Care"><option data-price="33만원">Signature Custom Spa x1 · 33만원</option><option data-price="295만원">Signature Custom Spa x10 · 295만원</option><option data-price="29만원">Relax Body Ritual x1 · 29만원</option><option data-price="261만원">Relax Body Ritual x10 · 261만원</option></optgroup><optgroup label="Diet Care"><option data-price="24만원">Chăm sóc cơ thể Endermologie x1 · 24만원</option><option data-price="216만원">Chăm sóc cơ thể Endermologie x10 · 216만원</option><option data-price="36만원">Endermologie vi sóng x1 · 36만원</option><option data-price="324만원">Endermologie vi sóng x10 · 324만원</option></optgroup><optgroup label="Facial Care"><option data-price="23만원">Blanc Face Ritual x1 · 23만원</option><option data-price="207만원">Blanc Face Ritual x10 · 207만원</option><option data-price="16만원">Glow Facial x1 · 16만원</option><option data-price="144만원">Glow Facial x10 · 144만원</option><option data-price="16만원">Clear Facial x1 · 16만원</option><option data-price="144만원">Clear Facial x10 · 144만원</option><option data-price="16만원">Facial Sculpting x1 · 16만원</option><option data-price="144만원">Facial Sculpting x10 · 144만원</option></optgroup><optgroup label="Signature Contour Care"><option data-price="19만원">Face Resetting x1 · 19만원</option><option data-price="256만원">Face Resetting x15 · 256만원</option><option data-price="30만원">Face Resetting x1 (Giám đốc) · 30만원</option><option data-price="405만원">Face Resetting x15 (Giám đốc) · 405만원</option><option data-price="21만원">Smart Contour x1 · 21만원</option><option data-price="283만원">Smart Contour x15 · 283만원</option><option data-price="32만원">Smart Contour x1 (Giám đốc) · 32만원</option><option data-price="432만원">Smart Contour x15 (Giám đốc) · 432만원</option></optgroup><optgroup label="Gói combo"><option data-price="427만원">Gói Signature x15 · 427만원</option><option data-price="526만원">Gói Signature x15 (Giám đốc) · 526만원</option><option data-price="271만원">Gói thiết kế đường nét x10 · 271만원</option><option data-price="321만원">Gói thiết kế đường nét x10 (Giám đốc) · 321만원</option></optgroup><optgroup label="Thẻ trả trước"><option data-price="300만원">Thẻ 3.000.000₩ (+300.000₩ tặng) · 300만원</option><option data-price="500만원">Thẻ 5.000.000₩ (+500.000₩ tặng) · 500만원</option><option data-price="1000만원">Thẻ 10.000.000₩ (+1.200.000₩ tặng) · 1000만원</option><option data-price="2000만원">Thẻ 20.000.000₩ (+3.000.000₩ tặng) · 2000만원</option></optgroup></select>
-    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px">Giá</label>
+    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px" title="가격">Giá</label>
     <input id="recPrice" placeholder="VD: 300.000đ" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px">
-    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px">Ghi chú · Lưu ý</label>
+    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px" title="메모 · 특이사항">Ghi chú · Lưu ý</label>
     <textarea id="recMemo" rows="3" placeholder="Ghi chú tự do: tư vấn, liệu trình, yêu cầu..." style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px;resize:vertical"></textarea>
-    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:14px 0 5px">Nhật ký theo ngày</label>
+    <label style="font-weight:800;font-size:13px;color:var(--brand);display:block;margin:14px 0 5px" title="날짜별 메모 · 코멘트">Nhật ký theo ngày</label>
     <div id="memoList" style="max-height:260px;overflow:auto;background:#f7f7fa;border:1px solid var(--line);border-radius:6px;padding:8px;margin-bottom:6px"></div>
     <div style="display:flex;gap:6px">
       <input id="memoWho" placeholder="Người viết (tùy chọn)" style="width:88px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font-size:14px">
@@ -155,27 +155,27 @@ h2.sec,.logo{letter-spacing:-.02em}
   </div>
 
   <div class="card">
-    <h2 class="sec">1 · Ảnh toàn thân</h2>
+    <h2 class="sec" title="1 · 전신 사진">1 · Ảnh toàn thân</h2>
     <div class="hint">Ảnh chính diện sẽ tự động đo (độ cao vai·chậu·gối, độ nghiêng đầu). Phần còn lại (cột sống·xoay·dạng cổ...) hãy tự kiểm tra/sờ nắn bên dưới.</div>
     <div class="photos" id="photos"></div>
     <canvas class="pose" id="poseCv"></canvas>
-    <button class="btn dark block" id="btnAuto" style="margin-top:10px" onclick="runAuto()"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-right:5px"><path d="M12 2l1.9 4.6L18.5 8.5 13.9 10.4 12 15l-1.9-4.6L5.5 8.5 10.1 6.6z"/></svg>Tự động phân tích ảnh chính diện</button>
+    <button class="btn dark block" id="btnAuto" style="margin-top:10px" onclick="runAuto()"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-right:5px"><path d="M12 2l1.9 4.6L18.5 8.5 13.9 10.4 12 15l-1.9-4.6L5.5 8.5 10.1 6.6z"/></svg title="정면 사진 자동 분석">Tự động phân tích ảnh chính diện</button>
   </div>
 
   <div class="card">
-    <h2 class="sec">2 · Kiểm tra tư thế <span class="muted" id="selCnt"></span></h2>
+    <h2 class="sec" title="2 · 자세 체크">2 · Kiểm tra tư thế <span class="muted" id="selCnt"></span></h2>
     <div class="hint">Bật các tư thế bất thường đã quan sát/sờ nắn được. <b>Nhấn nhiều lần để tăng mức độ (nhẹ→vừa→mạnh, huy hiệu 2·3), nhấn thêm để tắt.</b> Khớp như cổ tay·mắt cá được chọn <b>riêng từng bên</b> (cả 2 bên có thể cùng hướng).</div>
     <div id="checklist"></div>
-    <button class="btn ghost block" style="margin-top:8px" onclick="clearAll()">Bỏ chọn tất cả</button>
+    <button class="btn ghost block" style="margin-top:8px" onclick="clearAll()" title="전체 해제">Bỏ chọn tất cả</button>
   </div>
 
   <div class="card">
-    <h2 class="sec">3 · Kết quả — Xếp hạng cơ ngắn</h2>
-    <button class="btn primary block" onclick="analyze()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M6 20v-6M12 20V8M18 20v-9"/></svg>Phân tích</button>
+    <h2 class="sec" title="3 · 결과 — 키머슬 랭킹">3 · Kết quả — Xếp hạng cơ ngắn</h2>
+    <button class="btn primary block" onclick="analyze()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M6 20v-6M12 20V8M18 20v-9"/></svg title="분석하기">Phân tích</button>
     <div id="bodyview" style="display:none;margin-top:12px">
       <div class="seg" style="margin-bottom:8px">
-        <button class="on" id="tab3d" onclick="bodyTab('3d')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="6" r="3.2"/><path d="M6 21v-1.5a4.5 4.5 0 014.5-4.5h3a4.5 4.5 0 014.5 4.5V21"/></svg>Mô hình 3D</button>
-        <button id="tab2d" onclick="bodyTab('2d')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></svg>Sơ đồ 2D</button>
+        <button class="on" id="tab3d" onclick="bodyTab('3d')" title="3D 모형"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="6" r="3.2"/><path d="M6 21v-1.5a4.5 4.5 0 014.5-4.5h3a4.5 4.5 0 014.5 4.5V21"/></svg>Mô hình 3D</button>
+        <button id="tab2d" onclick="bodyTab('2d')" title="평면도"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></svg>Sơ đồ 2D</button>
       </div>
       <div id="body3d"><canvas id="cv3d"></canvas><button id="peelBtn" onclick="toggleNeutral3D()" style="position:absolute;top:8px;right:8px;z-index:6;background:rgba(255,255,255,.9);border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;color:#333;cursor:pointer">Bỏ lớp cơ ngoài (xem cơ sâu)</button>
         <div class="muted" style="text-align:center;margin-top:4px">Xoay bằng ngón tay · Mở rộng để phóng to · <b>Di chuyển bằng 2 ngón</b> (đến đầu v.v.) · <span style="color:#e0396f;font-weight:800">🔴Rút ngắn</span> <span style="color:#2f8fd6;font-weight:800">🔵Kéo dài</span></div>
@@ -184,41 +184,41 @@ h2.sec,.logo{letter-spacing:-.02em}
       <div id="bodymap" style="display:none"></div>
     </div>
     <div class="seg" id="seg" style="margin-top:12px;display:none">
-      <button class="on" data-v="short" onclick="setView('short')">Cơ bị rút ngắn (cần thả lỏng)</button>
-      <button data-v="long" onclick="setView('long')">Cơ bị kéo dài</button>
-      <button data-v="all" onclick="setView('all')">Tất cả</button>
+      <button class="on" data-v="short" onclick="setView('short')" title="짧아진 근육 (풀 곳)">Cơ bị rút ngắn (cần thả lỏng)</button>
+      <button data-v="long" onclick="setView('long')" title="늘어난 근육">Cơ bị kéo dài</button>
+      <button data-v="all" onclick="setView('all')" title="전체">Tất cả</button>
     </div>
     <ul class="rank" id="rank"></ul>
     <div id="empty" class="muted" style="margin-top:10px;display:none">Không có cơ nào ở hướng này.</div>
   </div>
 
   <div class="card">
-    <h2 class="sec">4 · Hướng dẫn chăm sóc</h2>
+    <h2 class="sec" title="4 · 관리 가이드">4 · Hướng dẫn chăm sóc</h2>
     <div class="hint">Kết quả được sắp xếp theo <b>thả lỏng/tăng cường · theo vùng · xếp hạng (% ngắn)</b>. <b>Nhấn vào tên cơ để xem lý do</b> (tư thế đã chọn). *Xác nhận cuối cùng bằng sờ nắn.</div>
     <div id="guideBox" class="muted">Nhấn <b>Phân tích</b> ở trên để xem kết quả tại đây.</div>
   </div>
 
   <div class="card">
-    <h2 class="sec">5 · Lời khuyên cho khách (Hướng dẫn chăm sóc)</h2>
+    <h2 class="sec" title="5 · 고객에게 드릴 멘트 (케어 가이드)">5 · Lời khuyên cho khách (Hướng dẫn chăm sóc)</h2>
     <div class="hint">Gợi ý <b>hướng dẫn sinh hoạt</b> phù hợp với tư thế đã chọn. <b>Chạm vào mục để thêm</b> vào nội dung bên dưới. Có thể chỉnh sửa/thêm trực tiếp.</div>
     <div id="adviceSug"></div>
-    <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--brand)">＋ Chọn từ tất cả hướng dẫn</summary><div id="adviceAll" style="margin-top:6px"></div></details>
+    <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--brand)" title="전체 가이드에서 고르기">＋ Chọn từ tất cả hướng dẫn</summary><div id="adviceAll" style="margin-top:6px"></div></details>
     <textarea id="recGuide" rows="5" placeholder="Soạn nội dung hướng dẫn sinh hoạt cho khách tại đây" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:14.5px;line-height:1.6;resize:vertical;box-sizing:border-box"></textarea>
   
 
   </div>
 
   <div class="card">
-    <h2 class="sec">6 · Lưu hồ sơ</h2>
+    <h2 class="sec" title="6 · 차트 저장">6 · Lưu hồ sơ</h2>
     <div class="hint">Lưu theo <b>tên khách hàng</b> ở trên → mở lại ở tab [Hồ sơ khách]. (Lưu trên cloud · không bao gồm ảnh)</div>
-    <button class="btn primary" style="width:100%" onclick="saveRecord()">Lưu phân tích này</button>
+    <button class="btn primary" style="width:100%" onclick="saveRecord()" title="이 분석 저장">Lưu phân tích này</button>
   </div>
 
   </div>
-  <div id="view-records" style="display:none"><div class="card"><h2 class="sec">Hồ sơ khách hàng</h2><div class="hint">Lưu trên cloud — xem được trên <b>mọi trình duyệt·điện thoại·thiết bị</b>. Nhấn [Mở] rồi [Phân tích].</div>
+  <div id="view-records" style="display:none"><div class="card"><h2 class="sec" title="고객 기록">Hồ sơ khách hàng</h2><div class="hint">Lưu trên cloud — xem được trên <b>mọi trình duyệt·điện thoại·thiết bị</b>. Nhấn [Mở] rồi [Phân tích].</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-    <button class="btn" style="padding:7px 12px;font-size:12.5px" onclick="exportBackup()">⬇ Sao lưu dữ liệu (JSON)</button>
-    <button class="btn" style="padding:7px 12px;font-size:12.5px" onclick="document.getElementById('bkFile').click()">⬆ Khôi phục sao lưu</button>
+    <button class="btn" style="padding:7px 12px;font-size:12.5px" onclick="exportBackup()" title="데이터 백업">⬇ Sao lưu dữ liệu (JSON)</button>
+    <button class="btn" style="padding:7px 12px;font-size:12.5px" onclick="document.getElementById('bkFile').click()" title="백업 복원">⬆ Khôi phục sao lưu</button>
     <input type="file" id="bkFile" accept="application/json,.json" style="display:none" onchange="importBackup(event)">
   </div>
   <input id="recSearch" oninput="_paintRecords()" placeholder="Tìm tên khách hàng" style="width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:6px;font-size:14px;margin-bottom:10px"><div id="recList"></div></div></div>
@@ -234,6 +234,7 @@ var DATA=JSON.parse(document.getElementById('bodydata').textContent);
 var MUS=DATA.muscles, GROUPS=DATA.groups, POS=DATA.pos||{};
 var VI=JSON.parse(document.getElementById('vidict').textContent);
 function L(k){return VI[k]||k;}
+function LT(k){return '<span title="'+String(k).replace(/"/g,'&quot;')+'" style="border-bottom:1px dotted #9aa;cursor:help">'+(VI[k]||k)+'</span>';}
 var NECKSET={}; (GROUPS||[]).forEach(function(g){ if(g.key==='neck') (g.findings||[]).forEach(function(x){NECKSET[x]=1;}); });
 var sel=new Set();       // 선택된 자세 findings
 var autoSet=new Set();   // 자동측정으로 켜진 것
@@ -329,13 +330,13 @@ function renderChecklist(){
     var bi=_buildItems(g.findings);
     var inner=bi.items.map(function(it){
       if(it.t==='chip'){var f=it.f,on=sel.has(f),au=autoSet.has(f);
-        return '<span class="chip'+(on?' on':'')+(au?' auto':'')+'" onclick="toggle(\''+esc(f)+'\')">'+L(f)+(au?' <span class="a"></span>':'')+_lb(f)+'</span>';}
+        return '<span class="chip'+(on?' on':'')+(au?' auto':'')+'" onclick="toggle(\''+esc(f)+'\')">'+LT(f)+(au?' <span class="a"></span>':'')+_lb(f)+'</span>';}
       var grp=bi.groups[it.gid]; EXMEMBERS[it.gid]=grp.opts.map(function(o){return o.f;});
       var btns=grp.opts.map(function(o){var on=sel.has(o.f),au=autoSet.has(o.f);
-        return '<button class="exo'+(on?' on':'')+(au?' auto':'')+'" onclick="'+(grp.special==='ph'?('pickPelvisHigh(\''+esc(o.f)+'\')'):(grp.multi?('toggle(\''+esc(o.f)+'\')'):('pickEx(\''+esc(it.gid)+'\',\''+esc(o.f)+'\')')))+'">'+L(o.o)+(au?'':'')+_lb(o.f)+'</button>';}).join('');
-      return '<div class="exg"><span class="exg-l">'+L(grp.glabel)+'</span><span class="exg-o">'+btns+'</span></div>';
+        return '<button class="exo'+(on?' on':'')+(au?' auto':'')+'" onclick="'+(grp.special==='ph'?('pickPelvisHigh(\''+esc(o.f)+'\')'):(grp.multi?('toggle(\''+esc(o.f)+'\')'):('pickEx(\''+esc(it.gid)+'\',\''+esc(o.f)+'\')')))+'">'+LT(o.o)+(au?'':'')+_lb(o.f)+'</button>';}).join('');
+      return '<div class="exg"><span class="exg-l">'+LT(grp.glabel)+'</span><span class="exg-o">'+btns+'</span></div>';
     }).join('');
-    return '<div class="grp"><div class="gh">'+L(g.label)+' <span class="cnt">'+g.findings.length+'</span></div>'+inner+'</div>';
+    return '<div class="grp"><div class="gh">'+LT(g.label)+' <span class="cnt">'+g.findings.length+'</span></div>'+inner+'</div>';
   }).join('');
   document.getElementById('selCnt').textContent=sel.size?('· Đã chọn '+sel.size):''; try{renderAdvice();}catch(e){}
 }
@@ -432,10 +433,10 @@ function bodyTab(v){
 /* ---------- 관리 가이드: 이완/강화 · 부위별 · 순위+% ---------- */
 function guideWhy(name){
   var m=MUS[name]; if(!m)return;
-  function lst(arr){return (arr||[]).filter(function(f){return sel.has(f);}).map(function(f){return '<li>'+L(f)+((lvl[f]||1)>1?' <b>(mức '+lvl[f]+')</b>':'')+'</li>';}).join('');}
+  function lst(arr){return (arr||[]).filter(function(f){return sel.has(f);}).map(function(f){return '<li>'+LT(f)+((lvl[f]||1)>1?' <b>(mức '+lvl[f]+')</b>':'')+'</li>';}).join('');}
   var pl=lst(m.plus), mi=lst(m.minus);
   var sc=(window._res||[]).filter(function(x){return x.name===name;})[0];
-  var html='<div style="font-weight:800;font-size:15px;margin-bottom:4px">'+L(name)+'</div>'
+  var html='<div style="font-weight:800;font-size:15px;margin-bottom:4px">'+LT(name)+'</div>'
     +(sc?'<div class="muted" style="margin-bottom:10px">'+(sc.score>0?'Rút ngắn ':'Kéo dài ')+Math.min(100,Math.abs(sc.pct))+'% · Điểm '+(sc.score>0?'+':'')+sc.score+'</div>':'')
     +'<div style="color:#e0396f;font-weight:800;font-size:13px">🔴 Tư thế gây rút ngắn</div><ul style="margin:2px 0 10px 18px;color:#2a2f38">'+(pl||'<li class="muted">Không có</li>')+'</ul>'
     +'<div style="color:#2f8fd6;font-weight:800;font-size:13px">🔵 Tư thế gây kéo dài</div><ul style="margin:2px 0 0 18px;color:#2a2f38">'+(mi||'<li class="muted">Không có</li>')+'</ul>';
@@ -470,6 +471,7 @@ var ADVICE=[
  {t:'Gối ưỡn quá mức + Gập lòng bàn chân', a:'[Gối ưỡn quá mức + Gập lòng bàn chân]\n- Khi nằm, kê gối hoặc đệm dưới đầu gối.\n- Tránh đi giày cao gót.\n- Thường xuyên kéo giãn bắp chân.'},
  {t:'Gập mu bàn chân + Vòm chân cao', a:'[Gập mu bàn chân + Vòm chân cao]\n- Cần thả lỏng cơ chày trước.\n- Kéo giãn phía mu bàn chân.'}
 ];
+var ADVICE_KO={'Cổ rùa':'거북목','Cổ thẳng':'일자목','Cổ nấm':'버섯목','Lưng gù':'굽은등','Lưng phẳng':'일자등','Đường cong C thắt lưng (ưỡn quá mức)':'허리 C 커브 (요추전만)','Thắt lưng phẳng':'일자허리','Đường cong C thắt lưng + Chậu nghiêng trước':'허리 C 커브(요추전만) + 골반 전방경사','Thắt lưng phẳng + Chậu nghiêng sau':'일자허리 + 골반 후방경사','Vai cao':'높은어깨','Vai thấp':'낮은어깨','Xương bả vai xa cột sống + Lưng gù':'멀어진 어깨뼈 + 굽은등','Xương bả vai gần cột sống + Lưng phẳng':'가까운 어깨뼈 + 일자등','Xương bả vai nhô (cánh gà)':'뜬 어깨뼈','Chậu cao + Chậu lệch + Chân khép':'높은 골반 + 편위된 골반 + 모음 다리','Gối ưỡn quá mức + Gập lòng bàn chân':'빽니 + 발목발바닥 굽힘','Gập mu bàn chân + Vòm chân cao':'발목 발등 굽힘 + 아치 높음'};
 function _adviceMatch(x){ if(x.allAny)return x.allAny.every(function(g){return g.some(function(f){return sel.has(f);});}); if(x.all)return x.all.every(function(f){return sel.has(f);}); if(x.any){var got=false; sel.forEach(function(f){ if(x.any.some(function(k){return f.indexOf(k)>=0;}))got=true; }); return got;} return false; }
 function newClient(){
   if(sel.size>0 && !confirm('Xóa nội dung đang nhập và tạo mới?'))return;
@@ -509,11 +511,11 @@ function showClientGuide(){
 function renderAdvice(){
   var sug=document.getElementById('adviceSug'), all=document.getElementById('adviceAll'); if(!sug)return;
   var matched=[]; ADVICE.forEach(function(x,i){ if(_adviceMatch(x))matched.push(i); });
-  sug.innerHTML=matched.length ? ('<div style="font-size:12px;font-weight:700;color:var(--brand);margin:2px 0 5px">Gợi ý theo tư thế đã chọn</div>'+matched.map(function(i){return '<button class="advb" onclick="addAdvice('+i+')">＋ '+esc(ADVICE[i].t)+'</button>';}).join('')) : '<div class="muted" style="font-size:12.5px">Chọn tư thế để nhận gợi ý phù hợp. (Hoặc chọn thủ công ở [Tất cả hướng dẫn] bên dưới)</div>';
-  if(all)all.innerHTML=ADVICE.map(function(x,i){return '<button class="advb" onclick="addAdvice('+i+')">＋ '+esc(x.t)+'</button>';}).join('');
+  sug.innerHTML=matched.length ? ('<div style="font-size:12px;font-weight:700;color:var(--brand);margin:2px 0 5px">Gợi ý theo tư thế đã chọn</div>'+matched.map(function(i){var ko=ADVICE_KO[ADVICE[i].t]; return '<button class="advb" onclick="addAdvice('+i+')">＋ '+esc(ADVICE[i].t)+(ko?' <span style="opacity:.65;font-weight:400">('+ko+')</span>':'')+'</button>';}).join('')) : '<div class="muted" style="font-size:12.5px">Chọn tư thế để nhận gợi ý phù hợp. (Hoặc chọn thủ công ở [Tất cả hướng dẫn] bên dưới)</div>';
+  if(all)all.innerHTML=ADVICE.map(function(x,i){var ko=ADVICE_KO[x.t]; return '<button class="advb" onclick="addAdvice('+i+')">＋ '+esc(x.t)+(ko?' <span style="opacity:.65;font-weight:400">('+ko+')</span>':'')+'</button>';}).join('');
 }
 function addAdvice(i){ var x=ADVICE[i]; if(!x)return; var ta=document.getElementById('recGuide'); if(!ta)return; var cur=ta.value.trim(); if(cur.indexOf(x.a)>=0){toast('Nội dung này đã được thêm');return;} ta.value=(cur?cur+'\n':'')+x.a; toast('Đã thêm nội dung'); }
-function _muscLabel(name){ return L(name); }
+function _muscLabel(name){ return LT(name); }
 function renderGuide(){
   var box=document.getElementById('guideBox'); if(!box)return;
   var res=window._res||[];
@@ -527,7 +529,8 @@ function renderGuide(){
       var arr=byc[c].slice().sort(function(a,b){return Math.abs(b.pct)-Math.abs(a.pct);});
       if(!arr.length)return;
       var lab=c+(c==='Chi dưới - Trước'?'(gồm cơ khép)':'');
-      html+='<div style="font-weight:700;font-size:12.5px;margin:7px 0 2px;color:#3a414e">'+lab+'</div>';
+      var _catKo={'Thân trên - Sau':'상체 후면','Thân trên - Trước':'상체 전면','Chi dưới - Sau':'하체 후면','Chi dưới - Trước':'하체 전면(내전근 포함)'}[c]||c;
+      html+='<div style="font-weight:700;font-size:12.5px;margin:7px 0 2px;color:#3a414e" title="'+_catKo+'">'+lab+'</div>';
       html+='<ol style="margin:0 0 2px 20px;padding:0;color:#2a2f38">'+arr.map(function(x){
         return '<li style="margin:1px 0;cursor:pointer" onclick="guideWhy(\''+x.name+'\')">'+_muscLabel(x.name)+' <span style="color:#8a92a0;font-weight:700">('+Math.min(100,Math.abs(x.pct))+'% '+(x.score>0?'ngắn':'dài')+')</span></li>';
       }).join('')+'</ol>';
@@ -682,7 +685,7 @@ function setView(v){
     return '<li class="'+(isShort?'short':'long')+'">'
       +'<div class="top"><span class="nm" onclick="editGuide(\''+esc(x.name)+'\')">'+_muscLabel(x.name)+'</span>'
       +'<span class="pc" style="color:'+(isShort?'var(--short)':'var(--long)')+'">'+(isShort?'Rút ngắn ':'Kéo dài ')+Math.abs(x.pct)+'%</span></div>'
-      +'<div class="reg">'+L(x.region)+' · Điểm '+(x.score>0?'+':'')+x.score+'/'+x.total+'</div>'
+      +'<div class="reg">'+LT(x.region)+' · Điểm '+(x.score>0?'+':'')+x.score+'/'+x.total+'</div>'
       +'<div class="bar '+(isShort?'short':'long')+'"><i style="'+(isShort?'left:0;':'right:0;')+'width:'+w+'%"></i></div>'
       +(g?'<div class="gd">'+g+'</div>':'')
       +'</li>';
