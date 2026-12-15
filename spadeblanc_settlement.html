@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>스파드블랑 정산</title>
+<style>
+:root{--brand:#C81D74;--brand2:#7A5AE0;--ink:#1a1c22;--muted:#7a8090;--line:#e6e8ee;--bg:#eef0f5;--card:#fff;--ok:#0e9f6e;--warn:#c98a00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#181b22,#12141a);color:#fff;padding:14px 16px;box-shadow:0 3px 16px rgba(0,0,0,.35)}
+header .logo{font-weight:900;font-size:19px;letter-spacing:.3px;background:linear-gradient(90deg,#ff4f9e,#9a7bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+header .sub{font-size:11px;color:#aab;margin-top:3px}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px rgba(20,22,30,.07)}
+h2.sec{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--brand)}
+.btn{border:none;border-radius:6px;padding:11px 16px;font-size:14px;font-weight:800;cursor:pointer;background:#eef1f6;color:#333}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.dark{background:#232733;color:#fff}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5}
+input,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px;box-sizing:border-box}
+label{font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid #eef0f5}
+th{color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px}
+.pill.ok{background:#e4f7ef;color:var(--ok)}
+.pill.no{background:#f1f2f6;color:var(--muted)}
+.muted{color:var(--muted);font-size:12px}
+.rosterGrp{margin-bottom:10px}
+.rosterGrp b{font-size:12.5px;color:#3a414e}
+.rosterGrp .names{font-size:13.5px;margin-top:2px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#232733;color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;font-weight:700;opacity:0;transition:.2s;pointer-events:none;z-index:60}
+#toast.on{opacity:1}
+#loginGate,#pinGate{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#181b22,#12141a);display:flex;align-items:center;justify-content:center;padding:20px}
+.gatecard{background:#fff;border-radius:10px;padding:26px 22px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.seg{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;padding:9px;border-radius:6px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:#667;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lockedBox{background:#f6f0e7;border:1px dashed #d8cbb8;border-radius:10px;padding:18px;text-align:center}
+</style>
+</head>
+<body>
+
+<div id="loginGate" style="display:none">
+  <div class="gatecard">
+    <div style="font-weight:900;font-size:20px;color:#C81D74;margin-bottom:2px">스파드블랑 정산</div>
+    <div style="font-size:12.5px;color:#667;margin-bottom:14px;line-height:1.5">스파드블랑 계정으로 로그인하세요.</div>
+    <input id="gateEmail" type="email" autocomplete="username" placeholder="이메일" style="margin-bottom:8px">
+    <input id="gatePw" type="password" autocomplete="off" placeholder="비밀번호" onkeydown="if(event.key==='Enter')doLogin()" style="margin-bottom:12px">
+    <button class="btn primary block" onclick="doLogin()">로그인</button>
+    <div id="gateMsg" style="font-size:12.5px;color:#c02;margin-top:10px;min-height:16px"></div>
+  </div>
+</div>
+
+<div id="pinGate" style="display:none">
+  <div class="gatecard">
+    <div style="font-size:2.2rem;text-align:center">🔒</div>
+    <div style="font-weight:900;font-size:17px;text-align:center;margin:6px 0 4px">보안코드 입력</div>
+    <div style="font-size:12.5px;color:#667;margin-bottom:14px;text-align:center">매출 · 설정 등 중요 정보입니다.</div>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" style="text-align:center;font-size:1.4rem;letter-spacing:.4em" onkeydown="if(event.key==='Enter')tryPin()">
+    <button class="btn primary block" style="margin-top:12px" onclick="tryPin()">확인</button>
+    <button class="btn block" style="margin-top:8px" onclick="closePin()">닫기</button>
+    <div id="pinMsg" style="font-size:12.5px;color:#c02;margin-top:10px;min-height:16px;text-align:center"></div>
+  </div>
+</div>
+
+<header>
+  <div class="logo">스파드블랑 정산</div>
+  <div class="sub">에스테티션 정산 · 매출 기록 · 한눈에 보기</div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2 class="sec">👥 인력 현황</h2>
+    <div class="rosterGrp"><b>페이스리세팅 · 스마트윤곽 가능 (에스테티션)</b><div class="names">이소니(원장) · 김현주 · 정수영 · 이수연</div></div>
+    <div class="rosterGrp"><b>바디케어 · 페이셜케어</b><div class="names">박예원(시니어) · 김혜진(주니어)</div></div>
+    <div class="rosterGrp"><b>상담</b><div class="names">이수연(상담실장) · 최자영(사원)</div></div>
+    <div class="muted" style="margin-top:6px">고객 특이사항은 엑셀로 별도 관리 · CRM은 Toss 사용 중</div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">📅 기간 선택</h2>
+    <div class="seg" id="rangeSeg">
+      <button class="on" data-r="today" onclick="setRange('today')">오늘</button>
+      <button data-r="week" onclick="setRange('week')">이번주</button>
+      <button data-r="month" onclick="setRange('month')">이번달</button>
+      <button data-r="custom" onclick="setRange('custom')">직접선택</button>
+    </div>
+    <div id="customRange" style="display:none;display:flex;gap:8px;margin-bottom:10px">
+      <input id="rFrom" type="date" style="flex:1">
+      <input id="rTo" type="date" style="flex:1">
+    </div>
+    <button class="btn dark block" onclick="loadAndCompute()" id="loadBtn">🔄 불러와서 집계</button>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">🏆 에스테티션별 정상가 케어 집계</h2>
+    <div class="muted" style="margin-bottom:8px">정상가 = 저장된 가격이 카탈로그 정가와 일치하는 건. 담당자 미기재 기록은 집계 제외.</div>
+    <div id="rankBox" class="muted">위에서 [불러와서 집계]를 눌러주세요.</div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">🔐 매출 · 설정 (보안코드 필요)</h2>
+    <div id="lockedArea">
+      <div class="lockedBox">
+        <div style="font-size:1.8rem">🔒</div>
+        <div class="muted" style="margin:6px 0 12px">매출 기록, 인센티브 기준 설정은 보안코드 입력 후 볼 수 있어요.</div>
+        <button class="btn primary" onclick="openPin()">보안코드 입력하고 열기</button>
+      </div>
+    </div>
+    <div id="unlockedArea" style="display:none">
+
+      <h2 class="sec" style="margin-top:4px">⚙️ 인센티브 기준 설정</h2>
+      <label>하루 정상가 케어 합계금액이 이 금액을 초과하면 인센티브 지급 (원)</label>
+      <input id="setThreshold" type="number" inputmode="numeric" placeholder="예: 1000000">
+      <label>초과 시 지급 방식</label>
+      <div class="seg" id="incTypeSeg">
+        <button class="on" data-t="fixed" onclick="setIncType('fixed')">고정금액</button>
+        <button data-t="percent" onclick="setIncType('percent')">초과분의 %</button>
+      </div>
+      <label id="incAmtLabel">지급 금액 (원)</label>
+      <input id="setAmount" type="number" inputmode="numeric" placeholder="예: 50000">
+      <button class="btn primary block" style="margin-top:10px" onclick="saveSettings()">설정 저장</button>
+      <div id="settingsMsg" class="muted" style="margin-top:8px"></div>
+
+      <h2 class="sec" style="margin-top:22px">💰 매출 기록</h2>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <input id="revDate" type="date" style="flex:1">
+        <input id="revAmount" type="number" inputmode="numeric" placeholder="금액(원)" style="flex:1">
+      </div>
+      <input id="revMemo" placeholder="메모(선택)" style="margin-bottom:8px">
+      <button class="btn dark block" onclick="addRevenue()">매출 기록 추가</button>
+      <div id="revList" style="margin-top:12px"></div>
+
+    </div>
+  </div>
+
+</div>
+<div id="toast"></div>
+
+<script>
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on');},2000);}
+
+/* ===== 카탈로그 (스파드블랑 앱 프로그램 메뉴와 동일 — 정상가 판별용) ===== */
+var CATALOG = {"Signature Custom Spa 1회 · 33만원": "33만원", "Signature Custom Spa 10회 · 295만원": "295만원", "Relax Body Ritual 1회 · 29만원": "29만원", "Relax Body Ritual 10회 · 261만원": "261만원", "엔더몰로지 바디관리 1회 · 24만원": "24만원", "엔더몰로지 바디관리 10회 · 216만원": "216만원", "극초단파 엔더몰로지 1회 · 36만원": "36만원", "극초단파 엔더몰로지 10회 · 324만원": "324만원", "Blanc Face Ritual 1회 · 23만원": "23만원", "Blanc Face Ritual 10회 · 207만원": "207만원", "Glow Facial 1회 · 16만원": "16만원", "Glow Facial 10회 · 144만원": "144만원", "Clear Facial 1회 · 16만원": "16만원", "Clear Facial 10회 · 144만원": "144만원", "Facial Sculpting 1회 · 16만원": "16만원", "Facial Sculpting 10회 · 144만원": "144만원", "페이스 리세팅 1회 · 19만원": "19만원", "페이스 리세팅 15회 · 256만원": "256만원", "페이스 리세팅 1회(원장) · 30만원": "30만원", "페이스 리세팅 15회(원장) · 405만원": "405만원", "스마트 윤곽 1회 · 21만원": "21만원", "스마트 윤곽 15회 · 283만원": "283만원", "스마트 윤곽 1회(원장) · 32만원": "32만원", "스마트 윤곽 15회(원장) · 432만원": "432만원", "시그니처 패키지 15회 · 427만원": "427만원", "시그니처 패키지 15회(원장) · 526만원": "526만원", "윤곽 디자인 패키지 10회 · 271만원": "271만원", "윤곽 디자인 패키지 10회(원장) · 321만원": "321만원", "300만원권 (+30만 증정) · 300만원": "300만원", "500만원권 (+50만 증정) · 500만원": "500만원", "1000만원권 (+120만 증정) · 1000만원": "1000만원", "2000만원권 (+300만 증정) · 2000만원": "2000만원"};
+
+/* ===== Supabase (스파드블랑과 동일 프로젝트) ===== */
+var SB_URL='https://qvgfnpambbbrgvbowswz.supabase.co', SB_KEY='sb_publishable_2n75eIvJUYp2gv0adAbJQg_4dsh-K9o';
+function _sbH(x){return Object.assign({apikey:SB_KEY,Authorization:'Bearer '+(authTok||SB_KEY),'Content-Type':'application/json'},x||{});}
+var authTok=null,_authT=null;
+function authGw(){return SB_URL.replace(/\/+$/,'')+'/auth/v1';}
+function authLoad(){try{return JSON.parse(localStorage.getItem('spsettle_auth')||'null');}catch(e){return null;}}
+function authSaveL(o){try{o?localStorage.setItem('spsettle_auth',JSON.stringify(o)):localStorage.removeItem('spsettle_auth');}catch(e){}}
+function authSched(){if(_authT)clearTimeout(_authT);_authT=setTimeout(authRefresh,40*60*1000);}
+async function authLogin(email,pw){
+  var r=await fetch(authGw()+'/token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pw})});
+  var j=await r.json().catch(function(){return{};});
+  if(!r.ok||!j.access_token)throw new Error(j.error_description||j.msg||j.error||('로그인 실패 HTTP '+r.status));
+  authTok=j.access_token;authSaveL({email:email,refresh_token:j.refresh_token});authSched();return j;
+}
+async function authRefresh(){
+  var a=authLoad();if(!a||!a.refresh_token)return false;
+  try{
+    var r=await fetch(authGw()+'/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:a.refresh_token})});
+    var j=await r.json();if(!r.ok||!j.access_token)throw 0;
+    authTok=j.access_token;authSaveL({email:a.email,refresh_token:j.refresh_token});authSched();return true;
+  }catch(e){authTok=null;return false;}
+}
+function showGate(show){document.getElementById('loginGate').style.display=show?'flex':'none';}
+async function doLogin(){
+  var e=(document.getElementById('gateEmail').value||'').trim(), p=document.getElementById('gatePw').value||'';
+  var msg=document.getElementById('gateMsg'); if(!e||!p){msg.textContent='이메일·비밀번호를 입력하세요';return;} msg.textContent='로그인 중…';
+  try{ await authLogin(e,p); msg.textContent=''; showGate(false); toast('로그인됨: '+e); }
+  catch(err){ msg.textContent=''+((err&&err.message)||err); }
+}
+async function authBoot(){ var ok=await authRefresh(); showGate(!ok); }
+
+/* ===== 2차 보안코드(PIN) — 매출/설정 ===== */
+var PIN_CODE='1229';
+window.openPin=function(){ document.getElementById('pinInput').value=''; document.getElementById('pinMsg').textContent=''; document.getElementById('pinGate').style.display='flex'; setTimeout(function(){document.getElementById('pinInput').focus();},100); };
+window.closePin=function(){ document.getElementById('pinGate').style.display='none'; };
+window.tryPin=function(){
+  var v=(document.getElementById('pinInput').value||'').trim();
+  if(v===PIN_CODE){ closePin(); document.getElementById('lockedArea').style.display='none'; document.getElementById('unlockedArea').style.display='block'; loadSettings(); loadRevenue(); }
+  else{ document.getElementById('pinMsg').textContent='보안코드가 틀렸어요'; }
+};
+
+/* ===== 기간 ===== */
+var _range='today';
+window.setRange=function(r){
+  _range=r;
+  Array.prototype.forEach.call(document.querySelectorAll('#rangeSeg button'),function(b){b.classList.toggle('on',b.dataset.r===r);});
+  document.getElementById('customRange').style.display=(r==='custom')?'flex':'none';
+};
+function _ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function _rangeDates(){
+  var today=new Date(); var t=_ymd(today);
+  if(_range==='today')return {from:t,to:t};
+  if(_range==='week'){ var d=new Date(today); var day=(d.getDay()+6)%7; d.setDate(d.getDate()-day); return {from:_ymd(d),to:t}; }
+  if(_range==='month'){ var d2=new Date(today.getFullYear(),today.getMonth(),1); return {from:_ymd(d2),to:t}; }
+  return {from:document.getElementById('rFrom').value||t, to:document.getElementById('rTo').value||t};
+}
+
+/* ===== 정상가 판별 + 집계 ===== */
+function _priceToNum(p){ if(!p)return 0; var m=String(p).match(/[\d.]+/); if(!m)return 0; return Math.round(parseFloat(m[0])*10000); }
+function isRegularPrice(program, price){
+  if(!program||!price)return false;
+  var cat=CATALOG[program];
+  if(!cat)return false;
+  return String(price).replace(/\s/g,'')===String(cat).replace(/\s/g,'');
+}
+
+window.loadAndCompute=async function(){
+  var btn=document.getElementById('loadBtn'); btn.disabled=true; btn.textContent='불러오는 중…';
+  var rankBox=document.getElementById('rankBox');
+  try{
+    var r=await fetch(SB_URL+'/rest/v1/spadeblanc_records?select=id,name,date,data&order=date.desc',{headers:_sbH()});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    var rows=await r.json();
+    var rg=_rangeDates();
+    var agg={}; // therapist -> {cnt, sum}
+    rows.forEach(function(rec){
+      var d=rec.data||{}; var date=rec.date||'';
+      if(!date||date<rg.from||date>rg.to)return;
+      var th=(d.therapist||'').trim(); if(!th)return;
+      var ok=isRegularPrice(d.program,d.price); if(!ok)return;
+      if(!agg[th])agg[th]={cnt:0,sum:0};
+      agg[th].cnt++; agg[th].sum+=_priceToNum(d.price);
+    });
+    var settings=await _loadSettingsRaw();
+    var DEFAULT_THRESHOLD=660000;
+    var th=(settings&&settings.daily_threshold!=null)?settings.daily_threshold:DEFAULT_THRESHOLD;
+    var amt=settings?settings.incentive_amount:null, itype=settings?settings.incentive_type:'fixed';
+    var list=Object.keys(agg).map(function(k){return {name:k,cnt:agg[k].cnt,sum:agg[k].sum};}).sort(function(a,b){return b.sum-a.sum;});
+    if(!list.length){ rankBox.innerHTML='<div class="muted">해당 기간에 담당자가 기재된 정상가 케어 기록이 없어요.</div>'; }
+    else{
+      rankBox.innerHTML='<table><tr><th>담당자</th><th class="num">정상가 건수</th><th class="num">합계금액</th><th>인센티브</th></tr>'
+        +list.map(function(x){
+          var pass = (th!=null && th>0 && x.sum>th);
+          var incAmt = 0;
+          if(pass){ incAmt = (itype==='percent') ? Math.round((x.sum-th)*(amt||0)/100) : (amt||0); }
+          var pill = pass ? '<span class="pill ok">대상 · '+incAmt.toLocaleString()+'원</span>' : '<span class="pill no">미달</span>';
+          return '<tr><td>'+_esc(x.name)+'</td><td class="num">'+x.cnt+'건</td><td class="num">'+x.sum.toLocaleString()+'원</td><td>'+pill+'</td></tr>';
+        }).join('')+'</table>'
+        + '<div class="muted" style="margin-top:8px">기준: 하루 '+Number(th).toLocaleString()+'원 초과 시 '+(amt==null?'(지급액 미설정 — 🔐 매출·설정에서 지정)':(itype==='percent'?('초과분의 '+amt+'%'):(Number(amt||0).toLocaleString()+'원')))+'</div>'
+        + (settings?'':'<div class="muted" style="margin-top:4px">※ 아직 설정을 저장 전이라 임시 기준(66만원)으로 보여주고 있어요.</div>');
+    }
+  }catch(e){ rankBox.innerHTML='<div class="muted" style="color:#c02">불러오기 실패: '+((e&&e.message)||e)+'</div>'; }
+  btn.disabled=false; btn.textContent='🔄 불러와서 집계';
+};
+function _esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ===== 설정(인센티브 기준) ===== */
+var _incType='fixed';
+window.setIncType=function(t){ _incType=t; Array.prototype.forEach.call(document.querySelectorAll('#incTypeSeg button'),function(b){b.classList.toggle('on',b.dataset.t===t);}); document.getElementById('incAmtLabel').textContent = t==='percent' ? '지급 비율 (초과분의 %)' : '지급 금액 (원)'; };
+async function _loadSettingsRaw(){
+  try{
+    var r=await fetch(SB_URL+'/rest/v1/spadeblanc_settings?id=eq.main&select=*',{headers:_sbH()});
+    if(!r.ok)return null; var j=await r.json(); return (j&&j[0])||null;
+  }catch(e){ return null; }
+}
+window.loadSettings=async function(){
+  var s=await _loadSettingsRaw();
+  if(s){
+    document.getElementById('setThreshold').value=s.daily_threshold||'';
+    document.getElementById('setAmount').value=s.incentive_amount||'';
+    setIncType(s.incentive_type||'fixed');
+  }else{
+    document.getElementById('setThreshold').value=660000;
+  }
+};
+window.saveSettings=async function(){
+  var th=Number(document.getElementById('setThreshold').value||0);
+  var amt=Number(document.getElementById('setAmount').value||0);
+  var msg=document.getElementById('settingsMsg'); msg.textContent='저장 중…';
+  try{
+    var r=await fetch(SB_URL+'/rest/v1/spadeblanc_settings',{method:'POST',headers:_sbH({Prefer:'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify({id:'main',daily_threshold:th,incentive_amount:amt,incentive_type:_incType,updated_at:new Date().toISOString()})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    msg.textContent='✓ 저장됨'; toast('설정 저장됨');
+  }catch(e){ msg.textContent='저장 실패: '+((e&&e.message)||e); }
+};
+
+/* ===== 매출 기록 ===== */
+window.addRevenue=async function(){
+  var date=document.getElementById('revDate').value, amt=Number(document.getElementById('revAmount').value||0), memo=(document.getElementById('revMemo').value||'').trim();
+  if(!date||!amt){ toast('날짜와 금액을 입력하세요'); return; }
+  try{
+    var r=await fetch(SB_URL+'/rest/v1/spadeblanc_revenue',{method:'POST',headers:_sbH({Prefer:'return=minimal'}),body:JSON.stringify({id:'rv'+Date.now(),date:date,amount:amt,memo:memo,created_at:new Date().toISOString()})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    toast('매출 기록 추가됨'); document.getElementById('revAmount').value=''; document.getElementById('revMemo').value=''; loadRevenue();
+  }catch(e){ toast('실패: '+((e&&e.message)||e)); }
+};
+window.loadRevenue=async function(){
+  var box=document.getElementById('revList'); box.innerHTML='<div class="muted">불러오는 중…</div>';
+  try{
+    var r=await fetch(SB_URL+'/rest/v1/spadeblanc_revenue?select=*&order=date.desc&limit=60',{headers:_sbH()});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    var rows=await r.json();
+    if(!rows.length){ box.innerHTML='<div class="muted">기록된 매출이 없어요.</div>'; return; }
+    var sum=rows.reduce(function(a,x){return a+(x.amount||0);},0);
+    box.innerHTML='<div class="muted" style="margin-bottom:6px">최근 '+rows.length+'건 합계: <b>'+sum.toLocaleString()+'원</b></div><table><tr><th>날짜</th><th class="num">금액</th><th>메모</th><th></th></tr>'
+      +rows.map(function(x){return '<tr><td>'+_esc(x.date)+'</td><td class="num">'+(x.amount||0).toLocaleString()+'원</td><td class="muted">'+_esc(x.memo||'')+'</td><td><span onclick="delRevenue(\''+x.id+'\')" style="color:#c66;cursor:pointer;font-size:12px">삭제</span></td></tr>';}).join('')+'</table>';
+  }catch(e){ box.innerHTML='<div class="muted" style="color:#c02">불러오기 실패: '+((e&&e.message)||e)+'</div>'; }
+};
+window.delRevenue=async function(id){
+  if(!confirm('이 매출 기록을 삭제할까요?'))return;
+  try{ await fetch(SB_URL+'/rest/v1/spadeblanc_revenue?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:_sbH({Prefer:'return=minimal'})}); }catch(e){}
+  loadRevenue();
+};
+
+/* ===== 초기화 ===== */
+(function(){var d=new Date(),t=_ymd(d); var rd=document.getElementById('revDate'); if(rd)rd.value=t;})();
+authBoot();
+</script>
+</body>
+</html>
