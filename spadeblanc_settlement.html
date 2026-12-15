@@ -4,50 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>스파드블랑 정산</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#C81D74;--brand2:#7A5AE0;--ink:#1a1c22;--muted:#7a8090;--line:#e6e8ee;--bg:#eef0f5;--card:#fff;--ok:#0e9f6e;--warn:#c98a00}
+:root{
+  --ink:#231c13; --paper:#f6f1e6; --card:#fffdf9; --line:#e5dcc3;
+  --wine:#7c2340; --wine-deep:#58172e; --gold:#a9843f; --gold-soft:#dcc98b;
+  --muted:#8c8372; --ok:#3c6e52; --ok-bg:#e9f1ea; --no-bg:#efe9db;
+  --serif:'Noto Serif KR',serif; --sans:'Noto Sans KR',-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --paper:#17140f; --card:#231f17; --line:#3a3326; --ink:#efe8d8; --muted:#a79b82; --ok-bg:#1c2b22; --no-bg:#2a2619; }
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
-header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#181b22,#12141a);color:#fff;padding:14px 16px;box-shadow:0 3px 16px rgba(0,0,0,.35)}
-header .logo{font-weight:900;font-size:19px;letter-spacing:.3px;background:linear-gradient(90deg,#ff4f9e,#9a7bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-header .sub{font-size:11px;color:#aab;margin-top:3px}
-.wrap{max-width:860px;margin:0 auto;padding:14px}
-.card{background:var(--card);border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px rgba(20,22,30,.07)}
-h2.sec{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--brand)}
-.btn{border:none;border-radius:6px;padding:11px 16px;font-size:14px;font-weight:800;cursor:pointer;background:#eef1f6;color:#333}
-.btn.primary{background:var(--brand);color:#fff}
-.btn.dark{background:#232733;color:#fff}
+body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#1d1710,#2a1420 65%,#3a1626);color:#f3ead4;padding:18px 18px 16px;border-bottom:1px solid var(--gold)}
+header .logo{font-family:var(--serif);font-weight:900;font-size:21px;letter-spacing:.4px;color:#f6edd8}
+header .logo em{font-style:normal;color:var(--gold-soft)}
+header .sub{font-size:11px;color:#b8a98a;margin-top:4px;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+.card{background:var(--card);border-radius:4px;padding:20px 18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(35,28,19,.05),0 10px 24px rgba(35,28,19,.06);border:1px solid var(--line);border-top:2px solid var(--gold-soft);position:relative}
+h2.sec{font-family:var(--serif);font-size:17px;font-weight:700;margin:0 0 14px;color:var(--wine);letter-spacing:.2px}
+.btn{border:none;border-radius:3px;padding:12px 16px;font-size:14px;font-weight:700;cursor:pointer;background:var(--no-bg);color:var(--ink);font-family:var(--sans);transition:filter .15s,transform .05s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--wine);color:#f8ecd8}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.dark{background:#231f17;color:#f1e8d2}
 .btn.block{width:100%}
 .btn:disabled{opacity:.5}
-input,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;font-size:15px;box-sizing:border-box}
-label{font-weight:800;font-size:13px;color:var(--brand);display:block;margin:9px 0 5px}
+input,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:3px;font-size:15px;box-sizing:border-box;background:var(--card);color:var(--ink);font-family:var(--sans)}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+label{font-weight:700;font-size:12.5px;color:var(--wine);display:block;margin:10px 0 6px;letter-spacing:.02em}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{padding:9px 8px;text-align:left;border-bottom:1px solid #eef0f5}
-th{color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .num{text-align:right;font-variant-numeric:tabular-nums}
-.pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px}
-.pill.ok{background:#e4f7ef;color:var(--ok)}
-.pill.no{background:#f1f2f6;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:3px;letter-spacing:.02em}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.no{background:var(--no-bg);color:var(--muted)}
 .muted{color:var(--muted);font-size:12px}
-.rosterGrp{margin-bottom:10px}
-.rosterGrp b{font-size:12.5px;color:#3a414e}
-.rosterGrp .names{font-size:13.5px;margin-top:2px}
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#232733;color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;font-weight:700;opacity:0;transition:.2s;pointer-events:none;z-index:60}
+.rosterGrp{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.rosterGrp:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.rosterGrp b{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.rosterGrp .names{font-family:var(--serif);font-size:15px;margin-top:4px;color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#231f17;color:#f1e8d2;padding:11px 18px;border-radius:3px;font-size:13px;font-weight:700;opacity:0;transition:.2s;pointer-events:none;z-index:60;border:1px solid var(--gold)}
 #toast.on{opacity:1}
-#loginGate,#pinGate{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#181b22,#12141a);display:flex;align-items:center;justify-content:center;padding:20px}
-.gatecard{background:#fff;border-radius:10px;padding:26px 22px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#loginGate,#pinGate{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at top,#2a1420,#15110c 70%);display:flex;align-items:center;justify-content:center;padding:20px}
+.gatecard{background:var(--card);border-radius:4px;padding:30px 26px;max-width:360px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.5);border-top:3px solid var(--gold)}
 .seg{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.seg button{flex:1;min-width:70px;padding:9px;border-radius:6px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:#667;cursor:pointer}
-.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.lockedBox{background:#f6f0e7;border:1px dashed #d8cbb8;border-radius:10px;padding:18px;text-align:center}
+.seg button{flex:1;min-width:70px;padding:9px;border-radius:3px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;font-family:var(--sans)}
+.seg button.on{background:var(--wine);color:#f8ecd8;border-color:var(--wine)}
+.lockedBox{background:var(--no-bg);border:1px dashed var(--gold-soft);border-radius:4px;padding:22px;text-align:center}
 </style>
 </head>
 <body>
 
 <div id="loginGate" style="display:none">
   <div class="gatecard">
-    <div style="font-weight:900;font-size:20px;color:#C81D74;margin-bottom:2px">스파드블랑 정산</div>
-    <div style="font-size:12.5px;color:#667;margin-bottom:14px;line-height:1.5">스파드블랑 계정으로 로그인하세요.</div>
+    <div style="font-family:var(--serif);font-weight:900;font-size:21px;color:var(--wine);margin-bottom:3px">스파드<em style="font-style:normal;color:var(--gold)">블랑</em> 정산</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.5;letter-spacing:.02em">스파드블랑 계정으로 로그인하세요</div>
     <input id="gateEmail" type="email" autocomplete="username" placeholder="이메일" style="margin-bottom:8px">
     <input id="gatePw" type="password" autocomplete="off" placeholder="비밀번호" onkeydown="if(event.key==='Enter')doLogin()" style="margin-bottom:12px">
     <button class="btn primary block" onclick="doLogin()">로그인</button>
@@ -57,9 +73,9 @@ th{color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase}
 
 <div id="pinGate" style="display:none">
   <div class="gatecard">
-    <div style="font-size:2.2rem;text-align:center">🔒</div>
-    <div style="font-weight:900;font-size:17px;text-align:center;margin:6px 0 4px">보안코드 입력</div>
-    <div style="font-size:12.5px;color:#667;margin-bottom:14px;text-align:center">매출 · 설정 등 중요 정보입니다.</div>
+    <div style="font-size:2rem;text-align:center;color:var(--gold)">◆</div>
+    <div style="font-family:var(--serif);font-weight:700;font-size:18px;text-align:center;margin:8px 0 4px;color:var(--wine)">보안코드 입력</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:16px;text-align:center">매출 · 설정 등 중요 정보입니다</div>
     <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" style="text-align:center;font-size:1.4rem;letter-spacing:.4em" onkeydown="if(event.key==='Enter')tryPin()">
     <button class="btn primary block" style="margin-top:12px" onclick="tryPin()">확인</button>
     <button class="btn block" style="margin-top:8px" onclick="closePin()">닫기</button>
@@ -68,8 +84,8 @@ th{color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase}
 </div>
 
 <header>
-  <div class="logo">스파드블랑 정산</div>
-  <div class="sub">에스테티션 정산 · 매출 기록 · 한눈에 보기</div>
+  <div class="logo">스파드<em>블랑</em> 정산</div>
+  <div class="sub">Esthetician Settlement · 에스테티션 정산 · 매출 기록</div>
 </header>
 
 <div class="wrap">
@@ -107,8 +123,8 @@ th{color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase}
     <h2 class="sec">🔐 매출 · 설정 (보안코드 필요)</h2>
     <div id="lockedArea">
       <div class="lockedBox">
-        <div style="font-size:1.8rem">🔒</div>
-        <div class="muted" style="margin:6px 0 12px">매출 기록, 인센티브 기준 설정은 보안코드 입력 후 볼 수 있어요.</div>
+        <div style="font-size:1.6rem;color:var(--gold)">◆</div>
+        <div class="muted" style="margin:8px 0 14px">매출 기록, 인센티브 기준 설정은 보안코드 입력 후 볼 수 있어요</div>
         <button class="btn primary" onclick="openPin()">보안코드 입력하고 열기</button>
       </div>
     </div>
