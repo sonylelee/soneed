@@ -273,7 +273,7 @@
 const $ = id => document.getElementById(id);
 const won = n => "₩" + (Math.round(n||0)).toLocaleString("ko-KR");
 const RESETTERS_COMMON = ["신대성","이소니"]; // 양쪽 지점 공통
-const RESETTERS_BRANCH = { "동탄본점":["이수연","김려은","신경미"], "압구정점":["정수영","김현주"], "은율님 동탄점":["이수연","신대성","김려은","신경미","이소니"], "은율님 청담점":["신대성","이소니","정수영","김현주","이수연"] };
+const RESETTERS_BRANCH = { "동탄본점":["이수연","김려은","신경미"], "압구정점":["정수영","김현주"], "은율님 동탄점":["이수연","신대성","김려은","신경미","이소니"], "은율님 청담점":["신대성","이소니","정수영","김현주","이수연"], "은율님 동탄점(1차)":["이수연","신대성","김려은","신경미","이소니"], "은율님 청담점(1차)":["신대성","이소니","정수영","김현주","이수연"] };
 function resettersFor(b){ return (RESETTERS_BRANCH[b]||[]).concat(RESETTERS_COMMON); }
 const FEE_RATE = 0.030981;   // 네이버페이 수수료율(부가세 포함, 시트 기준)
 // 패키지 가격표 : [이름, 총결제금액, 가입횟수]
@@ -295,10 +295,12 @@ const PROGRAMS_EY = [   // 은율님 특가이벤트 (15+3 · 원장 15회 315�
   ["원장 1회",300000,1],
   ["원장 단독 15회",3150000,15],
 ];
+// 이전 공구 내역(아카이브)은 지난 공구 전부를 조회하므로 모든 패키지명을 포함
+const PROGRAMS_ARCHIVE = PROGRAMS_HB.concat(PROGRAMS_EY.filter(e=>!PROGRAMS_HB.some(h=>h[0]===e[0])));
 // 이벤트 구성
 const EVENTS = {
-  "이전 공구 내역": { emo:"🗂", branches:["압구정점","동탄본점"], gate:"9092", programs:PROGRAMS_HB },
-  "은율님 특가이벤트": { emo:"✨", branches:["은율님 동탄점","은율님 청담점"], gate:"7777", programs:PROGRAMS_EY },
+  "이전 공구 내역": { emo:"🗂", branches:["압구정점","동탄본점","은율님 동탄점(1차)","은율님 청담점(1차)"], gate:"9092", programs:PROGRAMS_ARCHIVE },
+  "은율님 특가이벤트2": { emo:"✨", branches:["은율님 동탄점","은율님 청담점"], gate:"7777", programs:PROGRAMS_EY },
 };
 const EVENT_NAMES = Object.keys(EVENTS);
 function curPrograms(){ var e=EVENTS[STATE&&STATE.event]; return e?e.programs:PROGRAMS_HB; }
@@ -494,7 +496,7 @@ function renderEvent(){
   '</div></div>';
 }
 function renderSelect(){
-  var EMO={"압구정점":"💆‍♀️","동탄본점":"🎨","은율님 동탄점":"🎨","은율님 청담점":"🌿"};
+  var EMO={"압구정점":"💆‍♀️","동탄본점":"🎨","은율님 동탄점":"🎨","은율님 청담점":"🌿","은율님 동탄점(1차)":"🎨","은율님 청담점(1차)":"🌿"};
   var brs=curBranches();
   $("app").innerHTML='<div class="wrap"><div class="selwrap">'+
     '<button class="ghostbtn" onclick="backToEvent()" style="margin-bottom:14px">← 이벤트 다시 선택</button>'+
