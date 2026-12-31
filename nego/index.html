@@ -397,7 +397,10 @@ async function pullBranch(b){
     if(!r.ok){ SYNC_STATE="로컬"; return false; }
     const rows=await r.json(); const arr=(rows||[]).map(x=>x.rec).filter(Boolean);
     const local=getData(b);
-    if(!arr.length && local.length){ for(const rec of local){ await pushRec(b,rec); } SYNC_STATE="동기화됨"; return true; } // 서버 비었고 로컬 있으면 최초 업로드
+    if(!arr.length && local.length){
+      if(localStorage.getItem("gongu_syncTok")){ setData(b,[]); SYNC_STATE="동기화됨"; return true; } // 이미 동기화 기준이 잡힌 기기 → 서버가 진실(옛 로컬 재업로드 금지)
+      for(const rec of local){ await pushRec(b,rec); } SYNC_STATE="동기화됨"; return true; // 최초 설치 기기만 업로드
+    }
     setData(b,arr); SYNC_STATE="동기화됨"; return true;
   }catch(e){ SYNC_STATE="로컬"; return false; }
 }
@@ -1012,10 +1015,27 @@ async function onPhotoFile(file){
 }
 
 render();
+// 강제 새로고침 신호: 서버 토큰이 로컬과 다르면 로컬 캐시 비우고 서버 최신본으로 리로드
+// → 옛 상태를 가진 기기가 다시 섞이는 것을 모든 기기에서 한 번에 바로잡음
+async function checkSyncToken(){
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/gongu_reservations?id=eq.__gongu_config&select=rec",{headers:SB_H});
+    if(!r.ok) return;
+    const rows=await r.json(); const cfg=(rows&&rows[0]&&rows[0].rec)||{};
+    const srvTok=cfg.syncToken;
+    if(srvTok && localStorage.getItem("gongu_syncTok")!==srvTok){
+      Object.keys(localStorage).forEach(function(k){ if(k.indexOf("gongu_data_")===0) localStorage.removeItem(k); });
+      localStorage.setItem("gongu_syncTok", srvTok);
+      location.reload();
+    }
+  }catch(e){}
+}
+checkSyncToken();
 pullConfig();
 // 타이머: 1분마다 목록 다시 그려 확정일시 지난 고객 자동 완료색 적용
 // 자동 동기화: 1분마다 + 화면 복귀 시 클라우드에서 최신 데이터 받아와 렌더 (새로고침 안 해도 항상 최신 → 옛날 데이터 덮어쓰기 방지)
 async function autoSync(){ try{
+  await checkSyncToken();   // 서버가 강제 새로고침 신호를 보냈으면 여기서 리로드됨
   const b=STATE.branch;
   if(!(STATE.unlocked&&STATE.unlocked[b])) return;
   if(!document.getElementById("listBody")) return;
@@ -1025,7 +1045,7 @@ async function autoSync(){ try{
   if(STATE.unlocked&&STATE.unlocked[b]&&document.getElementById("listBody")) renderBody(b);
 }catch(e){} }
 setInterval(autoSync, 60000);
-document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible") autoSync(); });
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible"){ checkSyncToken(); autoSync(); } });
 </script>
 </body>
 </html>
